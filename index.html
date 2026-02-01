@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODEX OMEGA | The Unified Design System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #030304;
+            --panel: #0f1012;
+            --border: #27272a;
+            --accent: #d4af37; /* Gold */
+            --accent-dim: rgba(212, 175, 55, 0.1);
+            --success: #10b981;
+            --error: #ef4444;
+        }
+        
+        body { background-color: var(--bg); color: #e4e4e7; font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .sans { font-family: 'Inter', sans-serif; }
+        
+        /* Utility Classes */
+        .glass { background: rgba(15, 16, 18, 0.7); backdrop-filter: blur(12px); border: 1px solid var(--border); }
+        .panel { background: var(--panel); border: 1px solid var(--border); }
+        .input-dark { background: #000; border: 1px solid var(--border); color: white; transition: 0.2s; }
+        .input-dark:focus { border-color: var(--accent); outline: none; }
+        .btn-primary { background: var(--accent); color: black; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; transition: 0.2s; }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 12px var(--accent-dim); }
+        .btn-ghost { border: 1px solid var(--border); color: #a1a1aa; }
+        .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+        
+        /* Grid Background */
+        .bg-grid {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Custom Range Slider */
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%; background: var(--accent); cursor: pointer; margin-top: -6px; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #333; border-radius: 2px; }
+
+        /* Syntax Highlighting Sim */
+        .code-key { color: #f472b6; }
+        .code-val { color: #60a5fa; }
+        .code-str { color: #a3e635; }
+        
+        /* Animations */
+        @keyframes scan { 0% { top: 0%; } 100% { top: 100%; } }
+        .scanner::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: scan 3s linear infinite; opacity: 0.5; }
+    </style>
+</head>
+<body class="bg-grid min-h-screen flex flex-col">
+
+    <nav class="sticky top-0 z-50 glass h-16 flex items-center justify-between px-6 border-b border-white/10">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-amber-500 rounded flex items-center justify-center text-black font-bold text-lg">Ω</div>
+            <div class="leading-none">
+                <h1 class="text-sm font-bold tracking-widest uppercase">Codex Omega</h1>
+                <span class="text-[10px] text-gray-500 mono">DESIGN SYSTEM ARCHITECT v3.1</span>
+            </div>
+        </div>
+        <div class="hidden md:flex gap-1 bg-black/50 p-1 rounded-lg border border-white/10" id="nav-tabs">
+            <button onclick="switchTab('geo')" class="px-4 py-1.5 rounded text-xs font-bold uppercase hover:bg-white/10 transition text-amber-500" id="tab-geo">Geometry</button>
+            <button onclick="switchTab('color')" class="px-4 py-1.5 rounded text-xs font-bold uppercase hover:bg-white/10 transition text-gray-400" id="tab-color">Color & A11y</button>
+            <button onclick="switchTab('type')" class="px-4 py-1.5 rounded text-xs font-bold uppercase hover:bg-white/10 transition text-gray-400" id="tab-type">Typography</button>
+            <button onclick="switchTab('grid')" class="px-4 py-1.5 rounded text-xs font-bold uppercase hover:bg-white/10 transition text-gray-400" id="tab-grid">Grid & Space</button>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="text-[10px] text-gray-500 mono hidden lg:block">SYS: READY</div>
+            <a href="#" class="text-xs hover:text-amber-500 transition"><i data-lucide="settings" class="w-4 h-4"></i></a>
+        </div>
+    </nav>
+
+    <main class="flex-1 max-w-[1600px] mx-auto w-full p-6 relative">
+
+        <section id="view-geo" class="space-y-6">
+            <header class="mb-8">
+                <h2 class="text-4xl font-bold mb-2">Mathematical Precision</h2>
+                <p class="text-gray-400 mono text-sm">Design is intelligence made visible. Use constants to define layout.</p>
+            </header>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <div class="panel p-6 rounded-xl col-span-1 border-t-2 border-amber-500">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold flex items-center gap-2"><i data-lucide="scaling" class="w-4 h-4 text-amber-500"></i> Golden Ratio (φ)</h3>
+                        <span class="mono text-xs text-amber-500 bg-amber-500/10 px-2 py-1 rounded">1.618</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[10px] uppercase text-gray-500 mono tracking-widest">Total Width (px)</label>
+                            <input type="number" id="gr-input" value="1200" class="input-dark w-full p-3 rounded text-sm mono" oninput="calcGolden()">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-black p-3 rounded border border-white/10">
+                                <div class="text-[10px] text-gray-500 uppercase mb-1">Large (A)</div>
+                                <div id="gr-a" class="text-xl font-bold text-white mono">741.6</div>
+                                <div class="text-[10px] text-gray-600">61.8%</div>
+                            </div>
+                            <div class="bg-black p-3 rounded border border-white/10">
+                                <div class="text-[10px] text-gray-500 uppercase mb-1">Small (B)</div>
+                                <div id="gr-b" class="text-xl font-bold text-white mono">458.4</div>
+                                <div class="text-[10px] text-gray-600">38.2%</div>
+                            </div>
+                        </div>
+
+                        <div class="h-8 w-full flex rounded overflow-hidden mt-4">
+                            <div class="h-full bg-amber-500 flex items-center justify-center text-[10px] text-black font-bold" style="width: 61.8%">A</div>
+                            <div class="h-full bg-gray-700 flex items-center justify-center text-[10px] text-white font-bold" style="width: 38.2%">B</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel p-6 rounded-xl col-span-1">
+                    <h3 class="font-bold flex items-center gap-2 mb-6"><i data-lucide="monitor" class="w-4 h-4 text-blue-500"></i> Aspect Ratio</h3>
+                    <div class="flex gap-2 mb-4">
+                        <button onclick="setRatio(16,9)" class="flex-1 bg-white/5 py-2 rounded text-xs hover:bg-white/10">16:9</button>
+                        <button onclick="setRatio(4,3)" class="flex-1 bg-white/5 py-2 rounded text-xs hover:bg-white/10">4:3</button>
+                        <button onclick="setRatio(1,1)" class="flex-1 bg-white/5 py-2 rounded text-xs hover:bg-white/10">1:1</button>
+                        <button onclick="setRatio(21,9)" class="flex-1 bg-white/5 py-2 rounded text-xs hover:bg-white/10">21:9</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[10px] text-gray-500 mono">Width</label>
+                            <input type="number" id="ar-w" value="1920" class="input-dark w-full p-2 rounded mono text-sm" oninput="calcRatio('w')">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-gray-500 mono">Height</label>
+                            <input type="number" id="ar-h" value="1080" class="input-dark w-full p-2 rounded mono text-sm" oninput="calcRatio('h')">
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 bg-black rounded border border-white/5 mono text-xs text-blue-400">
+                        aspect-ratio: <span id="css-ratio">16 / 9</span>;
+                    </div>
+                </div>
+
+                <div class="panel p-6 rounded-xl col-span-1 relative overflow-hidden flex flex-col items-center justify-center bg-black">
+                    <canvas id="geoCanvas" width="300" height="200" class="opacity-80"></canvas>
+                    <div class="absolute bottom-4 text-[10px] text-gray-600 mono uppercase">Interactive Bezier Curve</div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="view-color" class="hidden space-y-6">
+            <header class="mb-8">
+                <h2 class="text-4xl font-bold mb-2">Chromatic Science</h2>
+                <p class="text-gray-400 mono text-sm">Harmonies, contrast ratios, and accessible perception.</p>
+            </header>
+
+            <div class="grid lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-4 panel p-6 rounded-xl">
+                    <label class="text-xs font-bold uppercase tracking-widest mb-4 block text-gray-400">Base Color</label>
+                    <div class="flex gap-4 mb-6">
+                        <input type="color" id="base-color" value="#3b82f6" class="w-16 h-16 rounded cursor-pointer border-none bg-transparent" oninput="updateColorSystem()">
+                        <div class="flex-1">
+                            <input type="text" id="hex-input" value="#3b82f6" class="input-dark w-full p-2 rounded mono text-sm mb-2 uppercase" onchange="updateFromHex()">
+                            <div class="flex gap-2">
+                                <div class="text-[10px] mono text-gray-500">H: <span id="disp-h">220</span></div>
+                                <div class="text-[10px] mono text-gray-500">S: <span id="disp-s">90%</span></div>
+                                <div class="text-[10px] mono text-gray-500">L: <span id="disp-l">60%</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label class="text-[10px] uppercase text-gray-500 font-bold">Harmony Mode</label>
+                        <select id="harmony-mode" class="input-dark w-full p-2 rounded text-sm" onchange="updateColorSystem()">
+                            <option value="complementary">Complementary</option>
+                            <option value="analogous">Analogous</option>
+                            <option value="split">Split Complementary</option>
+                            <option value="triadic">Triadic</option>
+                            <option value="monochromatic">Monochromatic</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 panel p-6 rounded-xl">
+                    <h3 class="font-bold mb-4 text-sm uppercase text-gray-400">Generated Harmony</h3>
+                    <div id="palette-grid" class="grid grid-cols-5 gap-0 h-32 rounded-lg overflow-hidden mb-6">
+                        </div>
+                    
+                    <div class="bg-black/40 p-4 rounded-lg border border-white/10">
+                        <div class="flex justify-between items-center mb-4">
+                            <h4 class="font-bold text-sm">WCAG Contrast Check (AA/AAA)</h4>
+                            <span id="contrast-ratio" class="text-2xl font-black mono text-white">4.5:1</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded flex flex-col justify-center items-center text-center" id="contrast-light-bg">
+                                <span class="text-sm font-bold" id="contrast-light-text">Text Large</span>
+                                <span class="text-xs" id="contrast-light-sub">Text Small</span>
+                            </div>
+                            <div class="p-4 rounded flex flex-col justify-center items-center text-center" id="contrast-dark-bg">
+                                <span class="text-sm font-bold" id="contrast-dark-text">Text Large</span>
+                                <span class="text-xs" id="contrast-dark-sub">Text Small</span>
+                            </div>
+                        </div>
+                        <div class="mt-2 flex gap-2 justify-end">
+                            <span id="badge-aa" class="px-2 py-0.5 bg-green-900 text-green-200 text-[10px] rounded font-bold">AA PASS</span>
+                            <span id="badge-aaa" class="px-2 py-0.5 bg-red-900 text-red-200 text-[10px] rounded font-bold">AAA FAIL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="view-type" class="hidden space-y-6">
+            <header class="mb-8">
+                <h2 class="text-4xl font-bold mb-2">Typography Systems</h2>
+                <p class="text-gray-400 mono text-sm">Modular scales and fluid typography calculator.</p>
+            </header>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-3 panel p-6 rounded-xl h-fit">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="text-[10px] uppercase text-gray-500 font-bold block mb-2">Base Size (px)</label>
+                            <input type="number" id="type-base" value="16" class="input-dark w-full p-2 rounded" oninput="generateTypeScale()">
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase text-gray-500 font-bold block mb-2">Scale Ratio</label>
+                            <select id="type-ratio" class="input-dark w-full p-2 rounded text-sm" onchange="generateTypeScale()">
+                                <option value="1.067">Minor Second (1.067)</option>
+                                <option value="1.125">Major Second (1.125)</option>
+                                <option value="1.200">Minor Third (1.200)</option>
+                                <option value="1.250" selected>Major Third (1.250)</option>
+                                <option value="1.333">Perfect Fourth (1.333)</option>
+                                <option value="1.414">Augmented Fourth (1.414)</option>
+                                <option value="1.500">Perfect Fifth (1.500)</option>
+                                <option value="1.618">Golden Ratio (1.618)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase text-gray-500 font-bold block mb-2">Font Family</label>
+                            <select id="type-font" class="input-dark w-full p-2 rounded text-sm" onchange="updateFont()">
+                                <option value="'Inter', sans-serif">Inter (Sans)</option>
+                                <option value="'Space Grotesk', sans-serif">Space Grotesk (Display)</option>
+                                <option value="'JetBrains Mono', monospace">JetBrains (Mono)</option>
+                                <option value="'Times New Roman', serif">Serif System</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary w-full py-3 text-sm rounded" onclick="copyTypeCSS()">Copy CSS Variables</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-9 space-y-2" id="type-preview">
+                    </div>
+            </div>
+        </section>
+
+        <section id="view-grid" class="hidden space-y-6">
+            <header class="mb-8">
+                <h2 class="text-4xl font-bold mb-2">Grid & Spacing</h2>
+                <p class="text-gray-400 mono text-sm">Linear scales and 12-column logic.</p>
+            </header>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="panel p-6 rounded-xl">
+                    <h3 class="font-bold text-sm uppercase text-gray-400 mb-4">Linear Spacing Scale</h3>
+                    <div class="flex items-center gap-4 mb-6">
+                        <label class="text-xs">Base Unit (px):</label>
+                        <input type="number" value="4" class="input-dark w-20 p-1 rounded text-center" id="space-base" oninput="genSpace()">
+                    </div>
+                    <div class="space-y-2 h-96 overflow-y-auto pr-2 custom-scroll" id="space-output">
+                        </div>
+                </div>
+
+                <div class="panel p-6 rounded-xl">
+                    <h3 class="font-bold text-sm uppercase text-gray-400 mb-4">12-Column Grid Preview</h3>
+                    <div class="h-64 bg-gray-900 rounded border border-gray-800 grid grid-cols-12 gap-2 p-2 mb-4" id="grid-viz">
+                        <div class="bg-amber-500/20 col-span-1 rounded h-full border border-amber-500/30"></div>
+                        <div class="bg-amber-500/20 col-span-1 rounded h-full border border-amber-500/30"></div>
+                        <div class="bg-amber-500/20 col-span-1 rounded h-full border border-amber-500/30"></div>
+                        <div class="bg-amber-500/20 col-span-1 rounded h-full border border-amber-500/30"></div>
+                        <div class="bg-amber-500/20 col-span-1 rounded h-full border border-amber-500/30"></div>
+                        <div class="bg-amber-500/20 col-span-1 rounded h-full border border-amber-500/30"></div>
+                        <div class="bg-amber-500/20 col-span-1 rounded h-full border border-amber-500/30"></div>
+                        <div class="bg-amber-500/20 col-span-1 rounded h-full border border-amber-500/30"></div>
+                        <div class="bg-amber-500/20 col-span-1 rounded h-full border border-amber-500/30"></div>
+                        <div class="bg-amber-500/20 col-span-1 rounded h-full border border-amber-500/30"></div>
+                        <div class="bg-amber-500/20 col-span-1 rounded h-full border border-amber-500/30"></div>
+                        <div class="bg-amber-500/20 col-span-1 rounded h-full border border-amber-500/30"></div>
+                    </div>
+                    <div class="p-4 bg-black rounded border border-white/10 text-xs mono text-gray-400">
+                        <code>display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem;</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- 1. TAB SYSTEM ---
+        function switchTab(tabId) {
+            // Hide all
+            ['geo', 'color', 'type', 'grid'].forEach(id => {
+                document.getElementById('view-' + id).classList.add('hidden');
+                document.getElementById('tab-' + id).classList.remove('text-amber-500');
+                document.getElementById('tab-' + id).classList.add('text-gray-400');
+            });
+            // Show active
+            document.getElementById('view-' + tabId).classList.remove('hidden');
+            const btn = document.getElementById('tab-' + tabId);
+            btn.classList.add('text-amber-500');
+            btn.classList.remove('text-gray-400');
+            
+            // Trigger redraws if needed
+            if(tabId === 'color') updateColorSystem();
+            if(tabId === 'type') generateTypeScale();
+            if(tabId === 'grid') genSpace();
+        }
+
+        // --- 2. GEOMETRY ENGINE ---
+        function calcGolden() {
+            const val = parseFloat(document.getElementById('gr-input').value);
+            const phi = 1.61803398875;
+            const a = val / phi;
+            const b = val - a;
+            document.getElementById('gr-a').innerText = a.toFixed(1);
+            document.getElementById('gr-b').innerText = b.toFixed(1);
+        }
+
+        let arWidth = 16;
+        let arHeight = 9;
+
+        function setRatio(w, h) {
+            arWidth = w; arHeight = h;
+            document.getElementById('css-ratio').innerText = `${w} / ${h}`;
+            calcRatio('w'); // Reset based on current width input
+        }
+
+        function calcRatio(source) {
+            const wInput = document.getElementById('ar-w');
+            const hInput = document.getElementById('ar-h');
+            
+            if (source === 'w') {
+                hInput.value = Math.round(wInput.value * (arHeight / arWidth));
+            } else {
+                wInput.value = Math.round(hInput.value * (arWidth / arHeight));
+            }
+        }
+
+        // --- 3. COLOR ENGINE (Advanced) ---
+        function hexToHSL(H) {
+            // Convert hex to RGB first
+            let r = 0, g = 0, b = 0;
+            if (H.length == 4) {
+                r = "0x" + H[1] + H[1]; g = "0x" + H[2] + H[2]; b = "0x" + H[3] + H[3];
+            } else if (H.length == 7) {
+                r = "0x" + H[1] + H[2]; g = "0x" + H[3] + H[4]; b = "0x" + H[5] + H[6];
+            }
+            r /= 255; g /= 255; b /= 255;
+            let cmin = Math.min(r,g,b), cmax = Math.max(r,g,b), delta = cmax - cmin;
+            let h = 0, s = 0, l = 0;
+            if (delta == 0) h = 0;
+            else if (cmax == r) h = ((g - b) / delta) % 6;
+            else if (cmax == g) h = (b - r) / delta + 2;
+            else h = (r - g) / delta + 4;
+            h = Math.round(h * 60);
+            if (h < 0) h += 360;
+            l = (cmax + cmin) / 2;
+            s = delta == 0 ? 0 : delta / (1 - Math.abs(2 * l - 1));
+            s = +(s * 100).toFixed(1);
+            l = +(l * 100).toFixed(1);
+            return { h, s, l };
+        }
+
+        function hslToHex(h, s, l) {
+            l /= 100; const a = s * Math.min(l, 1 - l) / 100;
+            const f = n => {
+                const k = (n + h / 30) % 12;
+                const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+                return Math.round(255 * color).toString(16).padStart(2, '0');
+            };
+            return `#${f(0)}${f(8)}${f(4)}`;
+        }
+
+        function getLuminance(hex) {
+            const rgb = parseInt(hex.slice(1), 16); 
+            const r = ((rgb >> 16) & 0xff) / 255;
+            const g = ((rgb >>  8) & 0xff) / 255;
+            const b = ((rgb >>  0) & 0xff) / 255;
+            const a = [r, g, b].map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+            return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+        }
+
+        function checkContrast(hex) {
+            const lum = getLuminance(hex);
+            const whiteRatio = 1.05 / (lum + 0.05); // White text
+            const blackRatio = (lum + 0.05) / 0.05; // Black text
+            return { white: whiteRatio, black: blackRatio };
+        }
+
+        function updateFromHex() {
+            const hex = document.getElementById('hex-input').value;
+            if (/^#[0-9A-F]{6}$/i.test(hex)) {
+                document.getElementById('base-color').value = hex;
+                updateColorSystem();
+            }
+        }
+
+        function updateColorSystem() {
+            const hex = document.getElementById('base-color').value;
+            const hsl = hexToHSL(hex);
+            document.getElementById('hex-input').value = hex;
+            document.getElementById('disp-h').innerText = hsl.h;
+            document.getElementById('disp-s').innerText = hsl.s + '%';
+            document.getElementById('disp-l').innerText = hsl.l + '%';
+
+            const mode = document.getElementById('harmony-mode').value;
+            let hues = [];
+            
+            // Harmony Logic
+            if(mode === 'complementary') hues = [hsl.h, (hsl.h + 180) % 360];
+            else if(mode === 'analogous') hues = [(hsl.h - 30 + 360)%360, hsl.h, (hsl.h + 30)%360];
+            else if(mode === 'triadic') hues = [hsl.h, (hsl.h + 120)%360, (hsl.h + 240)%360];
+            else if(mode === 'split') hues = [hsl.h, (hsl.h + 150)%360, (hsl.h + 210)%360];
+            else if(mode === 'monochromatic') hues = [hsl.h, hsl.h, hsl.h, hsl.h, hsl.h];
+
+            // Render Palette
+            const grid = document.getElementById('palette-grid');
+            grid.innerHTML = '';
+            
+            // Create variations based on hues
+            let count = 0;
+            hues.forEach(h => {
+                // If monochromatic, vary lightness
+                let l_val = mode === 'monochromatic' ? 90 - (count * 15) : 50; 
+                let s_val = hsl.s;
+                
+                const finalHex = hslToHex(h, s_val, l_val);
+                
+                const div = document.createElement('div');
+                div.style.background = finalHex;
+                div.className = "h-32 flex flex-col justify-end p-2 text-[10px] mono font-bold hover:scale-105 transition duration-300 relative group";
+                
+                // Text color calculation for the label
+                const ratios = checkContrast(finalHex);
+                div.style.color = ratios.white > ratios.black ? 'white' : 'black';
+                
+                div.innerHTML = `<span class="opacity-0 group-hover:opacity-100 transition">${finalHex}</span>`;
+                grid.appendChild(div);
+                count++;
+            });
+
+            // WCAG Check (Base Color)
+            const ratios = checkContrast(hex);
+            const bestRatio = Math.max(ratios.white, ratios.black).toFixed(2);
+            document.getElementById('contrast-ratio').innerText = bestRatio + ":1";
+            
+            // Badges
+            document.getElementById('badge-aa').className = bestRatio >= 4.5 ? "px-2 py-0.5 bg-green-900 text-green-200 text-[10px] rounded font-bold" : "px-2 py-0.5 bg-red-900 text-red-200 text-[10px] rounded font-bold opacity-50";
+            document.getElementById('badge-aa').innerText = bestRatio >= 4.5 ? "AA PASS" : "AA FAIL";
+            
+            document.getElementById('badge-aaa').className = bestRatio >= 7 ? "px-2 py-0.5 bg-green-900 text-green-200 text-[10px] rounded font-bold" : "px-2 py-0.5 bg-red-900 text-red-200 text-[10px] rounded font-bold opacity-50";
+            document.getElementById('badge-aaa').innerText = bestRatio >= 7 ? "AAA PASS" : "AAA FAIL";
+
+            // Visual Check
+            const box1 = document.getElementById('contrast-light-bg');
+            const box2 = document.getElementById('contrast-dark-bg');
+            box1.style.backgroundColor = hex;
+            box1.style.color = '#ffffff';
+            box2.style.backgroundColor = hex;
+            box2.style.color = '#000000';
+        }
+
+        // --- 4. TYPOGRAPHY ENGINE ---
+        function generateTypeScale() {
+            const base = parseFloat(document.getElementById('type-base').value);
+            const ratio = parseFloat(document.getElementById('type-ratio').value);
+            const font = document.getElementById('type-font').value;
+            const container = document.getElementById('type-preview');
+            
+            container.style.fontFamily = font;
+            container.innerHTML = '';
+
+            // Generate levels: xs, sm, base, lg, xl, 2xl, 3xl, 4xl
+            const levels = [
+                { name: '4xl', power: 4 },
+                { name: '3xl', power: 3 },
+                { name: '2xl', power: 2 },
+                { name: 'xl', power: 1 },
+                { name: 'base', power: 0 },
+                { name: 'sm', power: -1 },
+                { name: 'xs', power: -2 }
+            ];
+
+            levels.forEach(lvl => {
+                const sizePx = (base * Math.pow(ratio, lvl.power)).toFixed(2);
+                const sizeRem = (sizePx / 16).toFixed(3);
+                
+                const row = document.createElement('div');
+                row.className = "flex items-center gap-6 group hover:bg-white/5 p-3 rounded transition";
+                row.innerHTML = `
+                    <div class="w-24 text-right opacity-50 text-[10px] mono space-y-1">
+                        <div class="text-amber-500 font-bold">${lvl.name}</div>
+                        <div>${sizePx}px</div>
+                        <div>${sizeRem}rem</div>
+                    </div>
+                    <div class="flex-1 truncate" style="font-size: ${sizePx}px; line-height: 1.2;">
+                        The quick brown fox jumps.
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function updateFont() {
+            generateTypeScale();
+        }
+
+        // --- 5. SPACING ENGINE ---
+        function genSpace() {
+            const base = parseInt(document.getElementById('space-base').value) || 4;
+            const container = document.getElementById('space-output');
+            container.innerHTML = '';
+            
+            const steps = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32];
+            
+            steps.forEach(step => {
+                const val = step * base;
+                const rem = val / 16;
+                const el = document.createElement('div');
+                el.className = "flex items-center gap-4 mb-2";
+                el.innerHTML = `
+                    <div class="w-12 text-[10px] mono text-gray-500">${step}x</div>
+                    <div class="bg-amber-500 h-4 rounded-sm" style="width: ${val}px"></div>
+                    <div class="text-[10px] mono text-white">${val}px <span class="text-gray-600">(${rem}rem)</span></div>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        // --- 6. CANVAS ANIMATION (BEZIER) ---
+        const c = document.getElementById('geoCanvas');
+        const ctx = c.getContext('2d');
+        let t = 0;
+
+        function animateCanvas() {
+            ctx.clearRect(0,0,300,200);
+            
+            // Draw Grid
+            ctx.strokeStyle = '#222';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for(let i=0; i<300; i+=20) { ctx.moveTo(i,0); ctx.lineTo(i,200); }
+            for(let i=0; i<200; i+=20) { ctx.moveTo(0,i); ctx.lineTo(300,i); }
+            ctx.stroke();
+
+            // Animated Bezier
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(20, 180);
+            
+            // Simple Ease-in-out visual
+            const cp1x = 100 + Math.sin(t)*20;
+            const cp1y = 180;
+            const cp2x = 200 - Math.sin(t)*20;
+            const cp2y = 20;
+            const ex = 280;
+            const ey = 20;
+            
+            ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, ex, ey);
+            ctx.stroke();
+
+            // Draw handles
+            ctx.fillStyle = '#666';
+            ctx.beginPath(); ctx.arc(20,180,3,0,Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(280,20,3,0,Math.PI*2); ctx.fill();
+            
+            // Connecting lines
+            ctx.strokeStyle = '#333';
+            ctx.setLineDash([2, 2]);
+            ctx.beginPath(); ctx.moveTo(20,180); ctx.lineTo(cp1x,cp1y); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(cp2x,cp2y); ctx.stroke();
+            ctx.setLineDash([]);
+
+            t += 0.05;
+            requestAnimationFrame(animateCanvas);
+        }
+
+        // --- INIT ---
+        lucide.createIcons();
+        updateColorSystem();
+        generateTypeScale();
+        genSpace();
+        animateCanvas();
+
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODEX OMEGA | Psychology & Rhythm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=Space+Grotesk:wght@300;700&family=Creepster&family=Playfair+Display:wght@900&family=Bungee&family=Unbounded:wght@900&family=Syne:wght@800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --bg: #050506; --panel: #0f1012; --border: #1f1f22; }
+        body { background-color: var(--bg); color: #e4e4e7; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .glass { background: rgba(10, 10, 12, 0.8); backdrop-filter: blur(20px); border: 1px solid var(--border); }
+        .panel { background: var(--panel); border: 1px solid var(--border); transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
+        
+        /* Layout Grid Background */
+        .bg-blueprint {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .tab-active { color: #fbbf24; border-bottom: 2px solid #fbbf24; }
+        
+        /* Mood Animation Classes */
+        .shape-preview { width: 120px; height: 120px; transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .mood-card { transition: all 0.5s ease; position: relative; overflow: hidden; }
+    </style>
+</head>
+<body class="bg-blueprint min-h-screen">
+
+    <nav class="sticky top-0 z-50 glass h-16 flex items-center justify-between px-8">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-orange-600 rounded-lg flex items-center justify-center text-black font-black text-xl">Ω</div>
+            <div>
+                <h1 class="text-sm font-black tracking-widest uppercase italic">Codex Omega</h1>
+                <span class="text-[9px] text-gray-500 mono uppercase">Advanced Psychology Engine v5.0</span>
+            </div>
+        </div>
+        <div class="flex gap-8">
+            <button onclick="switchTab('mood')" id="tab-mood" class="text-xs font-bold uppercase tracking-widest tab-active">Psychology</button>
+            <button onclick="switchTab('spatial')" id="tab-spatial" class="text-xs font-bold uppercase tracking-widest text-gray-500">Spatial Rhythm</button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6 md:p-12">
+
+        <section id="view-mood" class="space-y-8">
+            <div class="grid lg:grid-cols-12 gap-8">
+                
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="panel p-6 rounded-2xl">
+                        <label class="text-[10px] font-black text-amber-500 uppercase tracking-[0.2em] mb-4 block">Select Narrative Archetype</label>
+                        <div class="grid grid-cols-1 gap-2" id="mood-options">
+                            </div>
+                    </div>
+
+                    <div class="panel p-6 rounded-2xl bg-black/40">
+                        <h4 class="text-xs font-bold mb-3 uppercase text-gray-400">Psychological Profile</h4>
+                        <p id="mood-bio" class="text-sm text-gray-300 leading-relaxed italic">"..."</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8">
+                    <div id="mood-display" class="panel min-h-[500px] rounded-3xl p-12 flex flex-col justify-between items-center text-center relative overflow-hidden">
+                        <div id="mood-bg-effect" class="absolute inset-0 opacity-20"></div>
+                        
+                        <div class="relative z-10">
+                            <span id="mood-tagline" class="text-[10px] uppercase tracking-[0.5em] mb-4 block">The Experience</span>
+                            <h2 id="mood-title" class="text-7xl md:text-8xl font-black mb-8">MOOD</h2>
+                        </div>
+
+                        <div id="mood-object" class="shape-preview relative z-10 shadow-2xl"></div>
+
+                        <div class="w-full max-w-md space-y-6 relative z-10">
+                            <button id="mood-action" class="w-full py-4 font-black uppercase tracking-widest text-sm transition-all">Interact with System</button>
+                            <div class="grid grid-cols-4 gap-2" id="mood-swatches"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="panel p-4 rounded-xl">
+                            <span class="text-[9px] text-gray-500 block uppercase">Font Family</span>
+                            <code id="code-font" class="text-[11px] text-amber-400">...</code>
+                        </div>
+                        <div class="panel p-4 rounded-xl">
+                            <span class="text-[9px] text-gray-500 block uppercase">Radius</span>
+                            <code id="code-radius" class="text-[11px] text-amber-400">...</code>
+                        </div>
+                        <div class="panel p-4 rounded-xl">
+                            <span class="text-[9px] text-gray-500 block uppercase">Shadow Logic</span>
+                            <code id="code-shadow" class="text-[11px] text-amber-400">...</code>
+                        </div>
+                        <div class="panel p-4 rounded-xl">
+                            <span class="text-[9px] text-gray-500 block uppercase">Tracking</span>
+                            <code id="code-tracking" class="text-[11px] text-amber-400">...</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-spatial" class="hidden space-y-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="panel p-8 rounded-2xl border-t-4 border-blue-500">
+                    <h3 class="font-black text-xl mb-4 italic">Rule of 3</h3>
+                    <p class="text-xs text-gray-400 mb-6 italic">Compositional balance. Focal points occur at 33% and 66%.</p>
+                    <div class="aspect-square bg-black rounded-lg grid grid-cols-3 grid-rows-3 border border-white/10">
+                        <div class="border border-white/5 relative"><div class="absolute -right-1 -bottom-1 w-2 h-2 bg-blue-500 rounded-full"></div></div>
+                        <div class="border border-white/5 relative"><div class="absolute -right-1 -bottom-1 w-2 h-2 bg-blue-500 rounded-full"></div></div>
+                        <div class="border border-white/5"></div>
+                        <div class="border border-white/5 relative"><div class="absolute -right-1 -bottom-1 w-2 h-2 bg-blue-500 rounded-full"></div></div>
+                        <div class="border border-white/5 relative"><div class="absolute -right-1 -bottom-1 w-2 h-2 bg-blue-500 rounded-full"></div></div>
+                        <div class="border border-white/5"></div>
+                    </div>
+                </div>
+                
+                <div class="panel p-8 rounded-2xl border-t-4 border-orange-500 md:col-span-2">
+                    <h3 class="font-black text-xl mb-4 italic">The Rhythm Scale (4, 8, 16)</h3>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div id="scale-4" class="space-y-2"></div>
+                        <div id="scale-8" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const library = {
+            happy: {
+                name: "Sunshine Euphoria", bio: "Releases serotonin. High saturation and rounded corners signify a lack of threats. Perfect for children, social apps, and wellness.",
+                colors: ["#FFD700", "#FF6B6B", "#4ECDC4", "#FFFFFF"], font: "'Bungee', cursive", radius: "100px", 
+                shadow: "0 20px 40px rgba(255, 215, 0, 0.3)", tracking: "normal", btn: "#FFD700", text: "#000"
+            },
+            horror: {
+                name: "Primal Dread", bio: "Triggers the amygdala. Low-key lighting, sharp edges (resembling teeth/claws), and visceral reds create an atmosphere of vulnerability.",
+                colors: ["#4a0404", "#000000", "#1a1a1a", "#7a7a7a"], font: "'Creepster', cursive", radius: "0px", 
+                shadow: "0 0 30px rgba(74, 4, 4, 0.8)", tracking: "0.2em", btn: "#4a0404", text: "#fff"
+            },
+            luxury: {
+                name: "Royal Prestige", bio: "Signifies status and scarcity. Use of high-contrast serif fonts and metallic accents creates a feeling of 'old money' and reliability.",
+                colors: ["#D4AF37", "#1A1A1A", "#F5F5F5", "#000000"], font: "'Playfair Display', serif", radius: "2px", 
+                shadow: "0 10px 30px rgba(0,0,0,0.5)", tracking: "0.1em", btn: "#D4AF37", text: "#000"
+            },
+            cyber: {
+                name: "Neon Dystopia", bio: "The 'High Tech, Low Life' aesthetic. Vibrant neons against pure black simulate digital screens and artificial energy.",
+                colors: ["#00f3ff", "#ff00ff", "#000000", "#120458"], font: "'Unbounded', sans-serif", radius: "0px", 
+                shadow: "0 0 20px #00f3ff", tracking: "0.05em", btn: "#00f3ff", text: "#000"
+            },
+            brutalist: {
+                name: "Raw Brutalism", bio: "Honesty in materials. No gradients, no shadows, no 'beauty'. Pure functionality and raw power. Common in modern tech portfolios.",
+                colors: ["#ffffff", "#000000", "#0000ff", "#ff0000"], font: "'Syne', sans-serif", radius: "0px", 
+                shadow: "10px 10px 0px #000", tracking: "-0.02em", btn: "#000", text: "#fff"
+            },
+            organic: {
+                name: "Earth Breath", bio: "Soothing and grounded. Muted tones and soft, irregular shapes mimic nature, reducing user anxiety and heart rate.",
+                colors: ["#6B8E23", "#E9EDC9", "#FEFAE0", "#CCD5AE"], font: "'Inter', sans-serif", radius: "40% 60% 70% 30% / 40% 50% 60% 50%", 
+                shadow: "0 15px 30px rgba(107, 142, 35, 0.2)", tracking: "tight", btn: "#6B8E23", text: "#fff"
+            },
+            noir: {
+                name: "Cinematic Noir", bio: "Mystery and shadow. High contrast black and white with subtle grain. Best for storytelling and boutique brands.",
+                colors: ["#ffffff", "#000000", "#333333", "#111111"], font: "'Space Grotesk', sans-serif", radius: "0px", 
+                shadow: "0 0 0 1px rgba(255,255,255,0.1)", tracking: "0.3em", btn: "#fff", text: "#000"
+            }
+        };
+
+        function switchTab(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById('view-' + id).classList.remove('hidden');
+            document.querySelectorAll('nav button').forEach(b => b.classList.replace('tab-active', 'text-gray-500'));
+            document.getElementById('tab-' + id).classList.add('tab-active');
+            document.getElementById('tab-' + id).classList.remove('text-gray-500');
+        }
+
+        function applyMood(key) {
+            const m = library[key];
+            const display = document.getElementById('mood-display');
+            const obj = document.getElementById('mood-object');
+            const btn = document.getElementById('mood-action');
+            
+            // Visual Engine
+            display.style.backgroundColor = m.colors[1];
+            display.style.color = m.colors[0];
+            
+            obj.style.backgroundColor = m.colors[0];
+            obj.style.borderRadius = m.radius;
+            obj.style.boxShadow = m.shadow;
+
+            document.getElementById('mood-title').innerText = key.toUpperCase();
+            document.getElementById('mood-title').style.fontFamily = m.font;
+            document.getElementById('mood-title').style.letterSpacing = m.tracking;
+
+            btn.style.backgroundColor = m.btn;
+            btn.style.color = m.text;
+            btn.style.borderRadius = m.radius === "100px" ? "100px" : "4px";
+            btn.style.fontFamily = m.font;
+            btn.style.boxShadow = m.shadow;
+
+            document.getElementById('mood-bio').innerText = m.bio;
+
+            // Code Output
+            document.getElementById('code-font').innerText = m.font.split(',')[0];
+            document.getElementById('code-radius').innerText = m.radius;
+            document.getElementById('code-shadow').innerText = m.shadow.substring(0, 15) + "...";
+            document.getElementById('code-tracking').innerText = m.tracking;
+
+            // Swatches
+            const swatches = document.getElementById('mood-swatches');
+            swatches.innerHTML = '';
+            m.colors.forEach(c => {
+                const s = document.createElement('div');
+                s.className = "h-8 rounded-full border border-white/10";
+                s.style.backgroundColor = c;
+                swatches.appendChild(s);
+            });
+        }
+
+        // Init Mood Buttons
+        const btnContainer = document.getElementById('mood-options');
+        Object.keys(library).forEach(key => {
+            const b = document.createElement('button');
+            b.className = "w-full text-left p-3 rounded-xl hover:bg-white/5 transition text-xs font-bold uppercase tracking-widest flex justify-between items-center group";
+            b.innerHTML = `${key} <i data-lucide="chevron-right" class="w-3 h-3 opacity-0 group-hover:opacity-100 transition"></i>`;
+            b.onclick = () => applyMood(key);
+            btnContainer.appendChild(b);
+        });
+
+        // Spatial Scales
+        function genScales() {
+            const s4 = document.getElementById('scale-4');
+            const s8 = document.getElementById('scale-8');
+            [4, 8, 12, 16, 20, 24, 32].forEach(v => {
+                s4.innerHTML += `<div class="flex items-center gap-2"><div class="h-2 bg-blue-500 rounded" style="width: ${v}px"></div><span class="text-[9px] mono">${v}px</span></div>`;
+            });
+            [8, 16, 24, 32, 48, 64, 96].forEach(v => {
+                s8.innerHTML += `<div class="flex items-center gap-2"><div class="h-2 bg-orange-500 rounded" style="width: ${v}px"></div><span class="text-[9px] mono">${v}px</span></div>`;
+            });
+        }
+
+        genScales();
+        applyMood('happy');
+        lucide.createIcons();
+    </script>
+</body>
+</html>
